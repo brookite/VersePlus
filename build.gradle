@@ -23,6 +23,11 @@ fabricApi {
 		client = true
 		outputDirectory = file("src/main/generated")
 	}
+	configureTests {
+		createSourceSet = true
+		modId = "verseplus_gametest"
+		enableClientGameTests = false
+	}
 }
 
 loom {

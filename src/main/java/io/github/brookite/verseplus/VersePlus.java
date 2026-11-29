@@ -4,6 +4,7 @@ import io.github.brookite.verseplus.features.containerlocks.ContainerLockCompone
 import io.github.brookite.verseplus.features.containerlocks.ContainerLocksFeature;
 import io.github.brookite.verseplus.features.inhabited.InhabitedFeature;
 import io.github.brookite.verseplus.features.loyalpets.LoyalPetsFeature;
+import io.github.brookite.verseplus.features.nightintrusion.NightIntrusion;
 import io.github.brookite.verseplus.features.wardenstaff.WardenStaffFeature;
 import io.github.brookite.verseplus.features.waypoints.WaypointFeature;
 import io.github.brookite.verseplus.registries.RegisterBlocks;
@@ -165,6 +166,7 @@ public class VersePlus implements ModInitializer {
         RegisterItems.initialize();
         ContainerLocksFeature.initialize();
         InhabitedFeature.initialize();
+        NightIntrusion.initialize();
         WardenStaffFeature.initialize();
         WaypointFeature.initialize();
         RegisterPotions.initialize();

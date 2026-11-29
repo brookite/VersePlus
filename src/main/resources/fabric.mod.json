@@ -35,6 +35,7 @@
 		"verseplus.loompatterns.mixins.json",
 		"verseplus.obsidianboat.mixins.json",
 		"verseplus.containerlocks.mixins.json",
+		"verseplus.nightintrusion.mixins.json",
 		"verseplus.waypoints.mixins.json"
 	],
 	"depends": {

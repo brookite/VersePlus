@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "verseplus_gametest",
+  "version": "1.0.0",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "io.github.brookite.verseplus.features.nightintrusion.NightIntrusionTest"
+    ]
+  },
+  "depends": {
+    "verseplus": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

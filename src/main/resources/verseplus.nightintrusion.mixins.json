@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "io.github.brookite.verseplus.features.nightintrusion.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "NightSkipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
