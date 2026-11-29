@@ -1,0 +1,9 @@
+{
+  "feature": "verseplus:suspicious_packed_ice",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 3
+    }
+  ]
+}

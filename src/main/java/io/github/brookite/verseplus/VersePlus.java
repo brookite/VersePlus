@@ -12,6 +12,7 @@ import io.github.brookite.verseplus.registries.RegisterFeatures;
 import io.github.brookite.verseplus.registries.RegisterItems;
 import io.github.brookite.verseplus.registries.RegisterPotions;
 import io.github.brookite.verseplus.worldgen.SnowdriftFeature;
+import io.github.brookite.verseplus.worldgen.SuspiciousPackedIceFeature;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -123,6 +124,11 @@ public class VersePlus implements ModInitializer {
                 SnowdriftFeature.PIT);
     }
 
+    private void addSuspiciousPackedIce() {
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.ICE_SPIKES),
+                GenerationStep.Decoration.SURFACE_STRUCTURES, SuspiciousPackedIceFeature.PLACED);
+    }
+
     private void extendVanillaLootTables(Map<Identifier, LootPool> pools) {
         LootTableEvents.MODIFY.register((resourceManager, lootManager, id, tableBuilder) -> {
             var lootTable = resourceManager.identifier();
@@ -189,5 +195,6 @@ public class VersePlus implements ModInitializer {
         addColdOceanSuspiciousFloorBlocks();
         addGrassTrapPits();
         addSnowdrifts();
+        addSuspiciousPackedIce();
     }
 }

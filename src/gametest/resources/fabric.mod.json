@@ -7,7 +7,8 @@
     "fabric-gametest": [
       "io.github.brookite.verseplus.features.nightintrusion.NightIntrusionTest",
       "io.github.brookite.verseplus.features.loyalpets.village.VillageWolfTest",
-      "io.github.brookite.verseplus.worldgen.SnowdriftTest"
+      "io.github.brookite.verseplus.worldgen.SnowdriftTest",
+      "io.github.brookite.verseplus.worldgen.SuspiciousPackedIceTest"
     ]
   },
   "depends": {

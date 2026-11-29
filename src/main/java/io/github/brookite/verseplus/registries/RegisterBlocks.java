@@ -29,6 +29,11 @@ public final class RegisterBlocks {
                     .sound(BlockSoundSets.GRASS)
                     .noOcclusion()
     );
+    public static final Block SUSPICIOUS_PACKED_ICE = register(
+            "suspicious_packed_ice",
+            Block::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE)
+    );
 
     private RegisterBlocks() {
     }
@@ -53,7 +58,9 @@ public final class RegisterBlocks {
     }
 
     public static void initialize() {
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries ->
-                entries.insertAfter(Blocks.GRASS_BLOCK, GRASS_TRAP));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
+            entries.insertAfter(Blocks.GRASS_BLOCK, GRASS_TRAP);
+            entries.insertAfter(Blocks.PACKED_ICE, SUSPICIOUS_PACKED_ICE);
+        });
     }
 }
