@@ -23,7 +23,7 @@ import java.util.concurrent.CompletionException;
 
 public final class GrassTrapPitStructureProvider implements DataProvider {
     private static final int DATA_VERSION = 4903;
-    private static final int WIDTH = 3;
+    private static final int WIDTH = 5;
     private static final int HEIGHT = 11;
     private static final int FLOOR_Y = 0;
     private static final int SPIKES_Y = 1;
@@ -33,6 +33,7 @@ public final class GrassTrapPitStructureProvider implements DataProvider {
     private static final int POINTED_DRIPSTONE_STATE = 1;
     private static final int AIR_STATE = 2;
     private static final int GRASS_TRAP_STATE = 3;
+    private static final int STONE_STATE = 4;
 
     private final Path outputPath;
     private final CompletableFuture<HolderLookup.Provider> registries;
@@ -106,6 +107,7 @@ public final class GrassTrapPitStructureProvider implements DataProvider {
         grassTrapProperties.putString(SlabBlock.TYPE.getName(), SlabType.TOP.getSerializedName());
         grassTrapProperties.putString(SlabBlock.WATERLOGGED.getName(), "false");
         palette.add(blockState("verseplus:grass_trap", grassTrapProperties));
+        palette.add(blockState("minecraft:stone"));
         return palette;
     }
 
@@ -113,6 +115,12 @@ public final class GrassTrapPitStructureProvider implements DataProvider {
         ListTag blocks = new ListTag();
         for (int x = 0; x < WIDTH; x++) {
             for (int z = 0; z < WIDTH; z++) {
+                if (x == 0 || x == WIDTH - 1 || z == 0 || z == WIDTH - 1) {
+                    for (int y = FLOOR_Y; y < TRAPS_Y; y++) {
+                        blocks.add(structureBlock(x, y, z, STONE_STATE));
+                    }
+                    continue;
+                }
                 blocks.add(structureBlock(x, FLOOR_Y, z, DRIPSTONE_BLOCK_STATE));
                 blocks.add(structureBlock(x, SPIKES_Y, z, POINTED_DRIPSTONE_STATE));
                 for (int y = SPIKES_Y + 1; y < TRAPS_Y; y++) {
