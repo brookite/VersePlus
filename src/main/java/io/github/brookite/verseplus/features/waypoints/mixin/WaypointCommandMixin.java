@@ -1,19 +1,19 @@
 package io.github.brookite.verseplus.features.waypoints.mixin;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.github.brookite.verseplus.features.waypoints.PersonalWaypointSavedData;
 import io.github.brookite.verseplus.features.waypoints.WaypointService;
-import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.HexColorArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.TeamColorArgument;
 import net.minecraft.commands.arguments.WaypointArgument;
 import net.minecraft.commands.arguments.selector.EntitySelector;
@@ -23,7 +23,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.commands.WaypointCommand;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.scores.TeamColor;
 import net.minecraft.world.waypoints.Waypoint;
 import net.minecraft.world.waypoints.WaypointStyleAsset;
@@ -68,7 +67,7 @@ public class WaypointCommandMixin {
 
     /** Extends vanilla entity waypoints with named, player-owned static waypoints. */
     @Overwrite
-    public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context) {
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("waypoint")
                 .then(Commands.literal("list")
                         .executes(command -> list(command.getSource())))
@@ -79,7 +78,7 @@ public class WaypointCommandMixin {
 
     private static LiteralArgumentBuilder<CommandSourceStack> addCommand() {
         return Commands.literal("add")
-                .then(Commands.argument("name", StringArgumentType.word())
+                .then(Commands.argument("name", StringArgument.word())
                         .executes(context -> add(context, WaypointCommandMixin::self))
                         .then(addNamedColor(WaypointCommandMixin::self))
                         .then(addHexColor(WaypointCommandMixin::self))
@@ -88,7 +87,7 @@ public class WaypointCommandMixin {
                                 .then(addNamedColor(WaypointCommandMixin::self))
                                 .then(addHexColor(WaypointCommandMixin::self)))
                         .then(Commands.argument("players", EntityArgument.players())
-                                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                                 .executes(context -> add(context, WaypointCommandMixin::selectedPlayers))
                                 .then(addNamedColor(WaypointCommandMixin::selectedPlayers))
                                 .then(addHexColor(WaypointCommandMixin::selectedPlayers))));
@@ -107,11 +106,11 @@ public class WaypointCommandMixin {
 
     private static LiteralArgumentBuilder<CommandSourceStack> removeCommand() {
         return Commands.literal("remove")
-                .then(Commands.argument("name", StringArgumentType.word())
+                .then(Commands.argument("name", StringArgument.word())
                         .executes(context -> remove(context, WaypointCommandMixin::self))
                         .then(Commands.literal("@s").executes(context -> remove(context, WaypointCommandMixin::self)))
                         .then(Commands.argument("players", EntityArgument.players())
-                                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                                 .executes(context -> remove(context, WaypointCommandMixin::selectedPlayers))));
     }
 
@@ -119,21 +118,21 @@ public class WaypointCommandMixin {
         return Commands.literal("modify")
                 .then(vanillaModifyTarget())
                 .then(Commands.literal("personal")
-                        .then(Commands.argument("name", StringArgumentType.word())
+                        .then(Commands.argument("name", StringArgument.word())
                                 .then(colorBranch(WaypointCommandMixin::self))
                                 .then(styleBranch(WaypointCommandMixin::self))
                                 .then(Commands.literal("@s")
                                         .then(colorBranch(WaypointCommandMixin::self))
                                         .then(styleBranch(WaypointCommandMixin::self)))
                                 .then(Commands.argument("players", EntityArgument.players())
-                                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                                         .then(colorBranch(WaypointCommandMixin::selectedPlayers))
                                         .then(styleBranch(WaypointCommandMixin::selectedPlayers)))));
     }
 
     private static RequiredArgumentBuilder<CommandSourceStack, EntitySelector> vanillaModifyTarget() {
         return Commands.argument("waypoint", EntityArgument.entity())
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("color")
                         .then(Commands.argument("color", TeamColorArgument.teamColor())
                                 .executes(context -> setWaypointColor(
@@ -286,7 +285,7 @@ public class WaypointCommandMixin {
     }
 
     private static String waypointName(CommandContext<CommandSourceStack> context) {
-        String name = StringArgumentType.getString(context, "name").toLowerCase(Locale.ROOT);
+        String name = StringArgument.getString(context, "name").toLowerCase(Locale.ROOT);
         if (!name.matches("[a-z0-9_-]{1,32}")) {
             context.getSource().sendFailure(Component.translatable("commands.verseplus.waypoint.invalid_name"));
             return null;
