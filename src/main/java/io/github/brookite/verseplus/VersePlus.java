@@ -4,6 +4,7 @@ import io.github.brookite.verseplus.features.containerlocks.ContainerLockCompone
 import io.github.brookite.verseplus.features.containerlocks.ContainerLocksFeature;
 import io.github.brookite.verseplus.features.loyalpets.LoyalPetsFeature;
 import io.github.brookite.verseplus.features.nightintrusion.NightIntrusion;
+import io.github.brookite.verseplus.features.reskins.ItemReskin;
 import io.github.brookite.verseplus.features.wardenstaff.WardenStaffFeature;
 import io.github.brookite.verseplus.features.waypoints.WaypointFeature;
 import io.github.brookite.verseplus.registries.RegisterBlocks;
@@ -11,6 +12,7 @@ import io.github.brookite.verseplus.registries.RegisterEntities;
 import io.github.brookite.verseplus.registries.RegisterFeatures;
 import io.github.brookite.verseplus.registries.RegisterItems;
 import io.github.brookite.verseplus.registries.RegisterPotions;
+import io.github.brookite.verseplus.registries.RegisterReskins;
 import io.github.brookite.verseplus.worldgen.SnowdriftFeature;
 import io.github.brookite.verseplus.worldgen.SuspiciousPackedIceFeature;
 import net.fabricmc.api.ModInitializer;
@@ -19,6 +21,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biomes;
@@ -26,7 +29,9 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetCustomDataFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.minecraft.world.item.Items;
@@ -164,9 +169,19 @@ public class VersePlus implements ModInitializer {
                 .add(LootItem.lootTableItem(RegisterItems.RARE_ENDER_PEARL_ITEM))
                 .when(LootItemRandomChanceCondition.randomChance(VersePlusChances.RARE_ENDER_PEARL_STRONGHOLD_CHEST_LOOT)).build();
 
+        CompoundTag fireAxeTag = new CompoundTag();
+        fireAxeTag.putString(ItemReskin.NBT_KEY, RegisterReskins.FIRE_AXE.toString());
+        var villageAxes = LootPool.lootPool()
+                .setRolls(ContextIntProviders.exactly(1))
+                .add(LootItem.lootTableItem(Items.IRON_AXE).setWeight(3))
+                .add(LootItem.lootTableItem(Items.IRON_AXE).apply(SetCustomDataFunction.setCustomData(fireAxeTag)))
+                .add(EmptyLootItem.emptyItem().setWeight(16))
+                .build();
+
         return Map.of(
                 BuiltInLootTables.STRONGHOLD_CROSSING.identifier(), rarePearlStrongholdLoot,
-                BuiltInLootTables.STRONGHOLD_CORRIDOR.identifier(), rarePearlStrongholdLoot
+                BuiltInLootTables.STRONGHOLD_CORRIDOR.identifier(), rarePearlStrongholdLoot,
+                BuiltInLootTables.VILLAGE_TOOLSMITH.identifier(), villageAxes
         );
     }
 
@@ -178,6 +193,7 @@ public class VersePlus implements ModInitializer {
         RegisterFeatures.initialize();
         RegisterBlocks.initialize();
         RegisterItems.initialize();
+        RegisterReskins.initialize();
         ContainerLocksFeature.initialize();
         NightIntrusion.initialize();
         WardenStaffFeature.initialize();

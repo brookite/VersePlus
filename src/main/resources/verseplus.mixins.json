@@ -7,6 +7,7 @@
     "EndermanDropMixin",
     "GhastTearPickupDelayMixin",
     "ItemEntityGraveMetadataCleanupMixin",
+    "ItemStackReskinMixin",
     "MannequinNameMixin",
     "MobNaturalSpawnEffectsMixin",
     "LootEntryDefaultQualityMixin",
@@ -22,6 +23,8 @@
   ],
   "client": [
     "accessor.LevelStorageAccessInvoker",
+    "client.CuboidItemModelReskinMixin",
+    "client.EquipmentLayerReskinMixin",
     "client.EditWorldScreenMixin"
   ],
   "injectors": {

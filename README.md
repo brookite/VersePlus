@@ -19,6 +19,8 @@ VersePlus is a lightweight Fabric MC mod for vanilla enhancement
 - Porting Bedrock (before 1.19.40) windswept savanna grass color
 - Player's drop NBT log (in world folder, `data/players_drop_graveyard.dat`)
 - Throwable fireball item
+- Cosmetic item and armor reskins with localized names
+- Snowdrifts and suspicious packed ice
 - Warden Staff
   - crafted from three echo shards and a Warden Heart dropped when a player kills a Warden
   - charges for 1.7 seconds before firing a through-wall sonic boom
@@ -63,3 +65,22 @@ VersePlus is a lightweight Fabric MC mod for vanilla enhancement
   - can be found with a chance (*7%*) in stronghold chests
   - can be offered by wandering trader (*3% chance*)
   - drops from an enderman killed by a golden sword with knockback (without looting) in the overworld (*0.4% chance*) 
+
+## Item reskins
+
+```mcfunction
+/give @s minecraft:iron_axe[minecraft:custom_data={"verseplus:reskin":"verseplus:fire_axe"}]
+```
+
+VersePlus reads the reskin ID from `minecraft:custom_data`. The Fire Axe has its own texture and localized name, with the stats and durability of an iron axe. Village toolsmith chests can contain a regular iron axe (15% chance) or a Fire Axe (5% chance).
+
+Add-on mods can declare a dependency on VersePlus and register entries from their common Fabric initializer.
+
+```java
+Registry.register(RegisterReskins.REGISTRY, Identifier.parse("example:moonlit_leggings"),
+        new ItemReskin(Identifier.parse("example:item/moonlit_leggings"),
+                Component.translatable("reskin.example.moonlit_leggings"),
+                Identifier.parse("example:moonlit")));
+```
+
+Put the icon at `assets/example/textures/item/moonlit_leggings.png` and the translation in `assets/example/lang/<locale>.json`. The optional third argument supplies the worn texture family. Use `assets/example/textures/entity/equipment/humanoid_leggings/moonlit.png` for leggings and `humanoid/moonlit.png` for helmets, chestplates, and boots. A missing file leaves the original equipment texture in use. Add-on definitions and textures must be available on the client to render them.

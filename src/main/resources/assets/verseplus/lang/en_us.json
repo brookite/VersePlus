@@ -9,6 +9,7 @@
   "item.verseplus.frosted_ice": "Frosted Ice",
   "item.verseplus.warden_heart": "Warden Heart",
   "item.verseplus.warden_staff": "Warden Staff",
+  "reskin.verseplus.fire_axe": "Fire Axe",
   "commands.verseplus.waypoint.added": "Added or moved the waypoint for %s player(s).",
   "commands.verseplus.waypoint.removed": "Removed the waypoint for %s player(s).",
   "commands.verseplus.waypoint.updated": "Updated the waypoint for %s player(s).",

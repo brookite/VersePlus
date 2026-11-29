@@ -9,6 +9,7 @@
   "item.verseplus.frosted_ice": "Талый лед",
   "item.verseplus.warden_heart": "Сердце хранителя",
   "item.verseplus.warden_staff": "Посох хранителя",
+  "reskin.verseplus.fire_axe": "Пожарный топор",
   "commands.verseplus.waypoint.added": "Waypoint добавлен или перемещён для игрока(ов): %s.",
   "commands.verseplus.waypoint.removed": "Waypoint удалён для игрока(ов): %s.",
   "commands.verseplus.waypoint.updated": "Waypoint изменён для игрока(ов): %s.",
