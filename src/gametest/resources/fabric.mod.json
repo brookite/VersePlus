@@ -5,7 +5,8 @@
   "environment": "server",
   "entrypoints": {
     "fabric-gametest": [
-      "io.github.brookite.verseplus.features.nightintrusion.NightIntrusionTest"
+      "io.github.brookite.verseplus.features.nightintrusion.NightIntrusionTest",
+      "io.github.brookite.verseplus.features.loyalpets.village.VillageWolfTest"
     ]
   },
   "depends": {

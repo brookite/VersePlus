@@ -15,6 +15,9 @@ public final class PetOwnerResolver {
     }
 
     public static @Nullable LivingEntity resolveFollowTarget(TamableAnimal pet) {
+        if (LoyalPetAttachments.isVillageWolf(pet)) {
+            return null;
+        }
         if (!(pet.level() instanceof ServerLevel level)) {
             return pet.getOwner();
         }

@@ -3,6 +3,8 @@ package io.github.brookite.verseplus.features.loyalpets.mixin;
 import io.github.brookite.verseplus.VersePlusChances;
 import io.github.brookite.verseplus.features.loyalpets.ai.FullMoonPlayerTargetGoal;
 import io.github.brookite.verseplus.features.loyalpets.ai.MultiOwnerFollowGoal;
+import io.github.brookite.verseplus.features.loyalpets.ai.VillageWolfReturnHomeGoal;
+import io.github.brookite.verseplus.features.loyalpets.data.LoyalPetAttachments;
 import net.minecraft.util.SpawnUtil;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
@@ -11,6 +13,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -30,7 +33,16 @@ public abstract class WolfMixin extends TamableAnimal {
     private void useMultiOwnerFollowGoal(CallbackInfo ci) {
         goalSelector.removeAllGoals(goal -> goal instanceof FollowOwnerGoal);
         goalSelector.addGoal(6, new MultiOwnerFollowGoal(this, 1.0, 10.0F, 2.0F));
+        goalSelector.addGoal(7, new VillageWolfReturnHomeGoal((Wolf) (Object) this));
         targetSelector.addGoal(4, new FullMoonPlayerTargetGoal((Wolf) (Object) this));
+    }
+
+    @Inject(method = "canMate", at = @At("HEAD"), cancellable = true)
+    private void preventVillageWolfBreeding(Animal partner, CallbackInfoReturnable<Boolean> cir) {
+        if (LoyalPetAttachments.isVillageWolf(this)
+                || (partner instanceof Wolf wolf && LoyalPetAttachments.isVillageWolf(wolf))) {
+            cir.setReturnValue(false);
+        }
     }
 
     @Inject(method = "finalizeSpawn", at = @At("RETURN"))

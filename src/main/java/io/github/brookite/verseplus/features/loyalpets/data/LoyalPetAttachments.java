@@ -1,5 +1,6 @@
 package io.github.brookite.verseplus.features.loyalpets.data;
 
+import com.mojang.serialization.Codec;
 import io.github.brookite.verseplus.VersePlus;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
@@ -23,6 +24,11 @@ public final class LoyalPetAttachments {
             WolfHornMemory.CODEC
     );
 
+    private static final AttachmentType<Boolean> VILLAGE_WOLF = AttachmentRegistry.create(
+            id("village_wolf"),
+            builder -> builder.persistent(Codec.BOOL).syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
+    );
+
     private LoyalPetAttachments() {
     }
 
@@ -40,6 +46,14 @@ public final class LoyalPetAttachments {
     public static boolean isAdditionalOwner(TamableAnimal pet, UUID playerId) {
         PetOwnershipData data = pet.getAttached(PET_OWNERSHIP);
         return data != null && data.isAdditionalOwner(playerId);
+    }
+
+    public static boolean isVillageWolf(TamableAnimal pet) {
+        return Boolean.TRUE.equals(pet.getAttached(VILLAGE_WOLF));
+    }
+
+    public static void markVillageWolf(TamableAnimal pet) {
+        pet.setAttached(VILLAGE_WOLF, true);
     }
 
     private static Identifier id(String path) {

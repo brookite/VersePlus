@@ -23,7 +23,8 @@ public final class PetBondingHandler {
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
             if (!(entity instanceof TamableAnimal pet)
                     || (!(pet instanceof Wolf) && !(pet instanceof Cat))
-                    || !pet.isTame()) {
+                    || !pet.isTame()
+                    || LoyalPetAttachments.isVillageWolf(pet)) {
                 return InteractionResult.PASS;
             }
 
