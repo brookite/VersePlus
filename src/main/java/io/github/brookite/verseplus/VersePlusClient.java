@@ -10,9 +10,13 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.geom.builders.MeshTransformer;
 import net.minecraft.client.model.monster.spider.SpiderModel;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Registry;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 
 import java.util.List;
 
@@ -39,7 +43,9 @@ public class VersePlusClient  implements ClientModInitializer {
     public void onInitializeClient() {
         WaypointClientSession.initialize();
         registerSpiders();
-        EntityRenderers.register(RegisterEntities.OBSIDIAN_BOAT_ENTITY, ObsidianBoatRenderer::new);
+        EntityRendererProvider<AbstractBoat> boatRenderer = ObsidianBoatRenderer::new;
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER,
+                EntityType.getKey(RegisterEntities.OBSIDIAN_BOAT_ENTITY), boatRenderer);
         BlockColorRegistry.register(List.of(BlockTintSources.grass()), RegisterBlocks.GRASS_TRAP);
     }
 }

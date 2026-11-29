@@ -52,7 +52,8 @@ dependencies {
 
 processResources {
 	inputs.property "version", project.version
-	inputs.property "minecraft_version", project.minecraft_version
+	// Fabric Loader normalizes pre-release and release candidate IDs for version predicates.
+	inputs.property "minecraft_version", project.minecraft_version.replaceFirst(/-(pre|rc)-(\d+)$/, '-$1.$2')
 
 	filesMatching("fabric.mod.json") {
 		expand "version": inputs.properties.version,

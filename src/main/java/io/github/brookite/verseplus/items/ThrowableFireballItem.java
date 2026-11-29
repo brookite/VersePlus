@@ -56,11 +56,6 @@ public class ThrowableFireballItem extends Item implements ProjectileItem {
     }
 
     @Override
-    public ProjectileItem.DispenseConfig createDispenseConfig() {
-        return ProjectileItem.DispenseConfig.builder().overrideDispenseEvent(1018).build();
-    }
-
-    @Override
     public InteractionResult use(Level world, Player user, InteractionHand hand) {
         ItemStack itemStack = user.getItemInHand(hand);
         Optional<CompoundTag> params = getCustomParameters(itemStack);

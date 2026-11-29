@@ -133,7 +133,7 @@ public class WaypointCommandMixin {
 
     private static RequiredArgumentBuilder<CommandSourceStack, EntitySelector> vanillaModifyTarget() {
         return Commands.argument("waypoint", EntityArgument.entity())
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("color")
                         .then(Commands.argument("color", TeamColorArgument.teamColor())
                                 .executes(context -> setWaypointColor(

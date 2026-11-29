@@ -79,8 +79,7 @@ public final class GrassTrapPitStructureProvider implements DataProvider {
     }
 
     private static void validateStructure(HolderLookup.Provider registries, CompoundTag structure) {
-        StructureTemplate template = new StructureTemplate();
-        template.load(registries.lookupOrThrow(Registries.BLOCK), structure);
+        StructureTemplate template = StructureTemplate.load(registries.lookupOrThrow(Registries.BLOCK), structure);
         Vec3i expectedSize = new Vec3i(WIDTH, HEIGHT, WIDTH);
         if (!template.getSize().equals(expectedSize)) {
             throw new IllegalStateException(

@@ -13,7 +13,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -26,7 +26,7 @@ public final class RegisterBlocks {
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GRASS)
                     .strength(0.6F)
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .noOcclusion()
     );
 

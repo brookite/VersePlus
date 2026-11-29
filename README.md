@@ -1,6 +1,6 @@
 VersePlus is a lightweight Fabric MC mod for vanilla enhancement
 
-*Current supported MC version:* **26.3**
+*Current supported MC version:* **26.4-pre-2**
 
 *Release status:* **0.10.0**
 

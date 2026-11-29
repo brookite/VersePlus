@@ -24,7 +24,7 @@ public class ObsidianBoatItem extends BoatItem {
     private final EntityType<ObsidianBoatEntity> entityType;
 
     public ObsidianBoatItem(EntityType<ObsidianBoatEntity> entityType, Properties properties) {
-        super(entityType, properties);
+        super(properties);
         this.entityType = entityType;
     }
 

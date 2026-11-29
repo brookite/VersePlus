@@ -16,12 +16,10 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -171,8 +169,6 @@ public class VersePlus implements ModInitializer {
         WaypointFeature.initialize();
         RegisterPotions.initialize();
         RegisterEntities.initialize();
-        DispenserBlock.registerBehavior(RegisterItems.THROWABLE_FIREBALL_ITEM,
-                new ProjectileDispenseBehavior(RegisterItems.THROWABLE_FIREBALL_ITEM));
 
         extendVanillaLootTables(getNewLoots());
         modifyGhastMusicDiscDrops();

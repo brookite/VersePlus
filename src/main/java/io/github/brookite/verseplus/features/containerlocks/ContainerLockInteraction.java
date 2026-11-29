@@ -74,7 +74,7 @@ final class ContainerLockInteraction {
         level.playSound(
                 null,
                 target.blockEntity().getBlockPos(),
-                SoundEvents.CHAIN_BREAK,
+                SoundEvents.CHAIN.breakSound().orElseThrow().value(),
                 SoundSource.BLOCKS,
                 1.0F,
                 1.0F
@@ -185,7 +185,7 @@ final class ContainerLockInteraction {
             }
         }
 
-        level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(null, pos, SoundEvents.CHAIN.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
         player.sendOverlayMessage(Component.translatable("message.verseplus.lock.button_installed"));
         return InteractionResult.SUCCESS;
     }
@@ -223,7 +223,7 @@ final class ContainerLockInteraction {
             }
         }
 
-        level.playSound(null, pos, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(null, pos, SoundEvents.CHAIN.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
         player.sendOverlayMessage(Component.translatable("message.verseplus.lock.installed"));
         return InteractionResult.SUCCESS;
     }

@@ -31,6 +31,8 @@ public class RegisterItems {
 
     public static final Item THROWABLE_FIREBALL_ITEM = register("throwable_fireball_item",
             ThrowableFireballItem::new, new Item.Properties().useCooldown(3)
+                    .dispensed(ResourceKey.create(Registries.DISPENSE_BEHAVIOR,
+                            Identifier.fromNamespaceAndPath(VersePlus.MOD_ID, "throwable_fireball")))
     );
     public static final Item FIRE_ENDER_PEARL_ITEM = register("fire_ender_pearl_item",
             FireEnderPearlItem::new,
