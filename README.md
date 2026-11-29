@@ -48,7 +48,6 @@ VersePlus is a lightweight Fabric MC mod for vanilla enhancement
   - on servers without VersePlus, named points remain local to the current connection
 - The edit-world screen can enable or disable commands for an existing single-player world
 - Night Intrusion lets a monster interrupt sleep if it can walk to the bed from a dark spawn location.
-- Operator-only `/inhabited` scans saved region files in the background and reports clusters of long-inhabited areas without loading or generating chunks
 - Collection challenges for every ore block, every non-player mob head, and every music disc
 - Baby spiders natural in adult spiders
 - Spiders can naturally spawn with Weaving at night (*7% chance*)
