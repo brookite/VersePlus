@@ -9,6 +9,7 @@ import io.github.brookite.verseplus.features.obsidianboat.ObsidianBoatItem;
 import io.github.brookite.verseplus.features.wardenstaff.WardenStaffItem;
 import io.github.brookite.verseplus.items.ChargedRareEnderPearlItem;
 import io.github.brookite.verseplus.items.FireEnderPearlItem;
+import io.github.brookite.verseplus.items.ShulkerBulletItem;
 import io.github.brookite.verseplus.items.ThrowableFireballItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
@@ -34,6 +35,8 @@ public class RegisterItems {
                     .dispensed(ResourceKey.create(Registries.DISPENSE_BEHAVIOR,
                             Identifier.fromNamespaceAndPath(VersePlus.MOD_ID, "throwable_fireball")))
     );
+    public static final Item SHULKER_BULLET = register("shulker_bullet",
+            ShulkerBulletItem::new, new Item.Properties().stacksTo(16));
     public static final Item FIRE_ENDER_PEARL_ITEM = register("fire_ender_pearl_item",
             FireEnderPearlItem::new,
             new Item.Properties().useCooldown(1).stacksTo(16).rarity(Rarity.RARE));
@@ -85,6 +88,8 @@ public class RegisterItems {
                 entries.insertAfter(Items.ICE, RegisterItems.FROSTED_ICE_ITEM));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries ->
                 entries.insertAfter(Items.FIRE_CHARGE, RegisterItems.THROWABLE_FIREBALL_ITEM));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(entries ->
+                entries.accept(RegisterItems.SHULKER_BULLET));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries ->
                 entries.insertAfter(Items.ENDER_PEARL, RegisterItems.FIRE_ENDER_PEARL_ITEM));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries ->

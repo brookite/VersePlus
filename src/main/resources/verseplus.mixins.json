@@ -15,6 +15,7 @@
     "PlayerDropLoggerMixin",
     "PlayerDropMixin",
     "PlayerRenameMixin",
+    "ShulkerBulletMixin",
     "TrueInvisibilityEffectMixin",
     "VillageSiegeMixin",
     "ZombieFullMoonSpawnMixin"
