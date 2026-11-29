@@ -2,6 +2,7 @@ package io.github.brookite.verseplus.registries;
 
 import com.mojang.serialization.MapCodec;
 import io.github.brookite.verseplus.VersePlus;
+import io.github.brookite.verseplus.worldgen.SnowdriftFeature;
 import io.github.brookite.verseplus.worldgen.SuspiciousOceanFloorFeature;
 import io.github.brookite.verseplus.worldgen.UnderwaterBlockPileFeature;
 import net.minecraft.core.Registry;
@@ -18,6 +19,11 @@ public class RegisterFeatures {
             BuiltInRegistries.FEATURE_TYPE,
             Identifier.fromNamespaceAndPath(VersePlus.MOD_ID, "suspicious_ocean_floor"),
             SuspiciousOceanFloorFeature.CODEC
+    );
+    public static final MapCodec<SnowdriftFeature> SNOWDRIFT = Registry.register(
+            BuiltInRegistries.FEATURE_TYPE,
+            Identifier.fromNamespaceAndPath(VersePlus.MOD_ID, "snowdrift"),
+            SnowdriftFeature.CODEC
     );
 
     public static void initialize() {
