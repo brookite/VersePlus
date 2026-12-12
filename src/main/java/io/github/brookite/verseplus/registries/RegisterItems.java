@@ -13,6 +13,9 @@ import io.github.brookite.verseplus.items.ShulkerBulletItem;
 import io.github.brookite.verseplus.items.ThrowableFireballItem;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -20,9 +23,14 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.List;
 import java.util.function.Function;
 
 public class RegisterItems {
+    private static final ResourceKey<List<DispenseBehavior>> THROWABLE_FIREBALL_DISPENSE_BEHAVIOR =
+            ResourceKey.create(Registries.DISPENSE_BEHAVIOR,
+                    Identifier.fromNamespaceAndPath(VersePlus.MOD_ID, "throwable_fireball"));
+
     private static Item register(String name, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(VersePlus.MOD_ID, name));
         Item item = itemFactory.apply(settings.setId(itemKey));
@@ -32,8 +40,9 @@ public class RegisterItems {
 
     public static final Item THROWABLE_FIREBALL_ITEM = register("throwable_fireball_item",
             ThrowableFireballItem::new, new Item.Properties().useCooldown(3)
-                    .dispensed(ResourceKey.create(Registries.DISPENSE_BEHAVIOR,
-                            Identifier.fromNamespaceAndPath(VersePlus.MOD_ID, "throwable_fireball")))
+                    .delayedComponent(DataComponents.DISPENSE_BEHAVIOR, registries ->
+                            registries.get(THROWABLE_FIREBALL_DISPENSE_BEHAVIOR)
+                                    .orElseGet(() -> registries.getOrThrow(DispenseBehaviorIds.DEFAULT_PROJECTILE)))
     );
     public static final Item SHULKER_BULLET = register("shulker_bullet",
             ShulkerBulletItem::new, new Item.Properties().stacksTo(16));
