@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/packed_ice"
+    "all": "verseplus:block/suspicious_packed_ice"
   }
 }

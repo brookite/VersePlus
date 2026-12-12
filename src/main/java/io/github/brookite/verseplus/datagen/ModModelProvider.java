@@ -8,7 +8,6 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
-import net.minecraft.world.level.block.Blocks;
 
 public class ModModelProvider extends FabricModelProvider {
     public ModModelProvider(FabricPackOutput output) {
@@ -17,8 +16,7 @@ public class ModModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModels) {
-        blockModels.createTrivialBlock(RegisterBlocks.SUSPICIOUS_PACKED_ICE,
-                block -> TexturedModel.CUBE.get(Blocks.PACKED_ICE));
+        blockModels.createTrivialBlock(RegisterBlocks.SUSPICIOUS_PACKED_ICE, TexturedModel.CUBE);
     }
 
     @Override
