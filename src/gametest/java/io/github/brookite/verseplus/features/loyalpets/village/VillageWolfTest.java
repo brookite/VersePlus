@@ -7,6 +7,9 @@ import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ProblemReporter;
@@ -26,7 +29,7 @@ import net.minecraft.world.phys.AABB;
 
 public class VillageWolfTest {
     @GameTest(maxTicks = 200)
-    public void villageWolfSpawnsOnceAndReturnsToItsSavedYard(GameTestHelper test) {
+    public void villageSpawnsAtMostThreeWolvesThatReturnToTheirYards(GameTestHelper test) {
         var level = test.getLevel();
         BlockPos home = test.absolutePos(new BlockPos(3, 16, 3));
         BlockPos floorMin = home.offset(-10, -1, -10);
@@ -44,7 +47,8 @@ public class VillageWolfTest {
                         .allMatch(chunk -> level.isPositionEntityTicking(chunk.getMiddleBlockPosition(home.getY()))),
                 "The yard and the return route should tick entities")).thenExecuteAfter(2, () -> {
             test.assertTrue(VillageWolfSpawner.trySpawn(level, village, resident, home), "A selected village should get a wolf");
-            var wolves = level.getEntitiesOfClass(Wolf.class, new AABB(home).inflate(12.0, 2.0, 12.0));
+            var yards = new AABB(home).inflate(12.0, 2.0, 12.0);
+            var wolves = level.getEntitiesOfClass(Wolf.class, yards);
             test.assertValueEqual(wolves.size(), 1, "One village wolf should be spawned");
             Wolf wolf = wolves.getFirst();
             test.assertTrue(wolf.isTame() && wolf.isOwnedBy(resident), "The wolf should have the resident as its owner");
@@ -53,9 +57,15 @@ public class VillageWolfTest {
 
             var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
             test.assertTrue(wolf.save(output), "The wolf should be saved");
-            wolf.discard();
+            test.assertTrue(VillageWolfSpawner.trySpawn(level, village, resident, home), "The second wolf should spawn");
+            test.assertTrue(VillageWolfSpawner.trySpawn(level, village, resident, home), "The third wolf should spawn");
             test.assertFalse(VillageWolfSpawner.trySpawn(level, village, resident, home),
-                    "The village should not get a replacement wolf");
+                    "The village should not get a fourth wolf");
+            wolves = level.getEntitiesOfClass(Wolf.class, yards);
+            test.assertValueEqual(wolves.size(), 3, "The village should have exactly three wolves");
+            wolves.forEach(Wolf::discard);
+            test.assertFalse(VillageWolfSpawner.trySpawn(level, village, resident, home),
+                    "The village should not get replacement wolves after reaching its limit");
 
             Wolf restored = EntityTypes.WOLF.create(level, EntitySpawnReason.LOAD);
             restored.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), output.buildResult()));
@@ -78,6 +88,27 @@ public class VillageWolfTest {
         });
     }
 
+    @GameTest
+    public void oldVillageSaveCountsItsFirstWolf(GameTestHelper test) {
+        var village = new VillageKey(Identifier.withDefaultNamespace("village_plains"), new ChunkPos(5, 9));
+        var entry = new CompoundTag();
+        entry.putString("structure", village.structure().toString());
+        entry.put("start_chunk", ChunkPos.CODEC.encodeStart(NbtOps.INSTANCE, village.startChunk()).getOrThrow());
+        var entries = new ListTag();
+        entries.add(entry);
+        var oldSave = new CompoundTag();
+        oldSave.put("spawned_villages", entries);
+
+        var data = VillageWolfSavedData.CODEC.parse(NbtOps.INSTANCE, oldSave).getOrThrow();
+        test.assertValueEqual(data.spawnCount(village), 1, "The old village entry should count as one wolf");
+        data.recordSpawn(village);
+        data.recordSpawn(village);
+        var encoded = VillageWolfSavedData.CODEC.encodeStart(NbtOps.INSTANCE, data).getOrThrow();
+        var restored = VillageWolfSavedData.CODEC.parse(NbtOps.INSTANCE, encoded).getOrThrow();
+        test.assertValueEqual(restored.spawnCount(village), 3, "The wolf count should survive reloading");
+        test.succeed();
+    }
+
     private static void assertPlayerCannotClaim(GameTestHelper test, Wolf wolf) {
         var player = test.makeMockPlayer(GameType.SURVIVAL);
         var bones = new ItemStack(Items.BONE, 3);
@@ -96,7 +127,7 @@ public class VillageWolfTest {
         VillageWolfSavedData data = VillageWolfSavedData.get(level);
         return ChunkPos.rangeClosed(ChunkPos.containing(home), 8)
                 .map(chunk -> new VillageKey(structure, chunk))
-                .filter(village -> VillageWolfSpawner.isSelectedVillage(level.getSeed(), village) && !data.hasSpawned(village))
+                .filter(village -> VillageWolfSpawner.isSelectedVillage(level.getSeed(), village) && data.spawnCount(village) == 0)
                 .findFirst().orElseThrow();
     }
 }

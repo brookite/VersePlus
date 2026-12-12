@@ -28,7 +28,8 @@ import org.jspecify.annotations.Nullable;
 
 public final class VillageWolfSpawner {
     private static final int CHECK_INTERVAL = 1_200;
-    private static final int VILLAGE_CHANCE_DENOMINATOR = 20;
+    private static final int VILLAGE_CHANCE_DENOMINATOR = 4;
+    private static final int MAX_WOLVES_PER_VILLAGE = 3;
     private static final long VILLAGE_WOLF_SALT = 0x749A0E48B6FFD525L;
     private static final int HOME_RADIUS = 24;
     private static final int YARD_ATTEMPTS = 12;
@@ -103,7 +104,7 @@ public final class VillageWolfSpawner {
             return false;
         }
         VillageWolfSavedData data = VillageWolfSavedData.get(level);
-        if (data.hasSpawned(village)) {
+        if (data.spawnCount(village) >= MAX_WOLVES_PER_VILLAGE) {
             return false;
         }
 
