@@ -7,6 +7,7 @@ import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityTypes;
@@ -15,8 +16,10 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootPredicates;
@@ -36,6 +39,15 @@ public final class ModBlockLootTables extends SimpleFabricLootTableSubProvider {
 
     @Override
     public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> consumer) {
+        var shulker = RegisterBlocks.NETHERITE_SHULKER_BOX;
+        consumer.accept(shulker.getLootTable().orElseThrow(), LootTable.lootTable()
+                .withPool(LootPool.lootPool().add(LootItem.lootTableItem(shulker)
+                        .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
+                                .include(DataComponents.CUSTOM_NAME)
+                                .include(DataComponents.CONTAINER)
+                                .include(DataComponents.LOCK)
+                                .include(DataComponents.CONTAINER_LOOT)))));
+
         var lookup = registries.join();
         var player = EntityPredicate.Builder.entity().of(lookup.lookupOrThrow(Registries.ENTITY_TYPE), EntityTypes.PLAYER);
         var emptyHand = MatchTool.toolMatches(ItemPredicate.Builder.item().withCount(MinMaxBounds.Ints.exactly(0)));

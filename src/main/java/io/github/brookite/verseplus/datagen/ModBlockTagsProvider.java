@@ -17,6 +17,10 @@ public final class ModBlockTagsProvider extends FabricTagsProvider<Block> {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        builder(BlockTags.MINEABLE_WITH_PICKAXE).add(RegisterBlocks.SUSPICIOUS_PACKED_ICE.builtInRegistryHolder().key());
+        var shulker = RegisterBlocks.NETHERITE_SHULKER_BOX.builtInRegistryHolder().key();
+        builder(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(RegisterBlocks.SUSPICIOUS_PACKED_ICE.builtInRegistryHolder().key())
+                .add(shulker);
+        builder(BlockTags.SHULKER_BOXES).add(shulker);
     }
 }

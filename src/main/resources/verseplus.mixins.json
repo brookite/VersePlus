@@ -25,7 +25,8 @@
     "accessor.LevelStorageAccessInvoker",
     "client.CuboidItemModelReskinMixin",
     "client.EquipmentLayerReskinMixin",
-    "client.EditWorldScreenMixin"
+    "client.EditWorldScreenMixin",
+    "client.ShulkerBoxRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

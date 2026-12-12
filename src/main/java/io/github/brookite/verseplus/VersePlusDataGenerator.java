@@ -4,6 +4,7 @@ import io.github.brookite.verseplus.datagen.GrassTrapPitStructureProvider;
 import io.github.brookite.verseplus.datagen.ModBlockLootTables;
 import io.github.brookite.verseplus.datagen.ModBlockTagsProvider;
 import io.github.brookite.verseplus.datagen.ModModelProvider;
+import io.github.brookite.verseplus.datagen.ModRecipeProvider;
 import io.github.brookite.verseplus.datagen.SnowdriftProvider;
 import io.github.brookite.verseplus.datagen.SuspiciousPackedIceProvider;
 import io.github.brookite.verseplus.datagen.ZombieHorseStableProvider;
@@ -25,6 +26,7 @@ public class VersePlusDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModModelProvider::new);
 		pack.addProvider(ModBlockLootTables::new);
 		pack.addProvider(ModBlockTagsProvider::new);
+		pack.addProvider(ModRecipeProvider::new);
 	}
 
 	@Override

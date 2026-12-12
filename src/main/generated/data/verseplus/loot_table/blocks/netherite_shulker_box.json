@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "minecraft:custom_name",
+              "minecraft:container",
+              "minecraft:lock",
+              "minecraft:container_loot"
+            ],
+            "source": "block_entity"
+          },
+          "name": "verseplus:netherite_shulker_box"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

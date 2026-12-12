@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:netherite_ingot",
+  "base": "#minecraft:shulker_boxes",
+  "result": {
+    "id": "verseplus:netherite_shulker_box"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}
