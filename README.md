@@ -2,7 +2,7 @@ VersePlus is a lightweight Fabric MC mod for vanilla enhancement
 
 *Current supported MC version:* **26.4**
 
-*Release status:* **0.11.0**
+*Release status:* **0.11.1**
 
 ## Current Features
 - Increased up to 6x player's drop lifetime (30 minutes)
